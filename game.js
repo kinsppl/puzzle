@@ -17,7 +17,11 @@ function seed(str) {             // the same answers on both phones, from the te
 }
 
 /* ---------- renderer, sky and light ---------- */
-const canvas = $('gl'), R = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+const canvas = $('gl'); let R;
+try { R = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true }) }
+catch (e) { // no 3D here: say so, instead of leaving buttons that do nothing
+  document.querySelector('#home p').textContent = "This browser can't show 3D. Try Safari or Chrome."; $('solo').disabled = $('duo').disabled = true; throw e;
+}
 R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap;
 const S = new THREE.Scene(), C = new THREE.PerspectiveCamera(65, 1, .1, 260); C.position.set(0, 1.65, 0);
 const city = new THREE.Group(), ar = new THREE.Group(); S.add(city, ar);
